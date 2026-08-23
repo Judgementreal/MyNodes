@@ -1,0 +1,386 @@
+{
+	Tools = ordered() {
+		MacroTool1 = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "z2",
+					Source = "MainInput1",
+				},
+				z2_T1_Center = InstanceInput {
+					SourceOp = "z2",
+					Source = "T1_Center",
+					Page = "Controls",
+				},
+				z2_T1_Pivot = InstanceInput {
+					SourceOp = "z2",
+					Source = "T1_Pivot",
+				},
+				z2_T1_Size = InstanceInput {
+					SourceOp = "z2",
+					Source = "T1_Size",
+					Default = 1,
+				},
+				z2_Separator2 = InstanceInput {
+					SourceOp = "z2",
+					Source = "Separator2",
+					Type = "Separator",
+					Page = "Controls",
+				},
+				z2_AnimCurves1_Source = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Source",
+				},
+				z2_AnimCurves1_Input = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Input",
+					Default = 0,
+				},
+				z2_AnimCurves1_Curve = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Curve",
+				},
+				z2_AnimCurves1_EaseIn = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_EaseIn",
+					Width = 0.5,
+				},
+				z2_AnimCurves1_EaseOut = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_EaseOut",
+					Width = 0.5,
+				},
+				z2_AnimCurves1_Lookup = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Lookup",
+					ControlGroup = 1,
+				},
+				z2_AnimCurves1_Mirror = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Mirror",
+					Width = 0.5,
+					Default = 0,
+				},
+				z2_AnimCurves1_Invert = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Invert",
+					Width = 0.5,
+					Default = 0,
+				},
+				z2_AnimCurves1_Scale = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Scale",
+					Default = 1,
+				},
+				z2_AnimCurves1_Offset = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_Offset",
+					Default = 1,
+				},
+				z2_Separator1 = InstanceInput {
+					SourceOp = "z2",
+					Source = "Separator1",
+					Type = "Separator",
+					Page = "Controls",
+				},
+				z2_AnimCurves1_TimeScale = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_TimeScale",
+					Default = 1,
+				},
+				z2_AnimCurves1_TimeOffset = InstanceInput {
+					SourceOp = "z2",
+					Source = "AnimCurves1_TimeOffset",
+					Default = 0,
+				},
+				Separator1 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				BrightnessContrast1_Gain = InstanceInput {
+					SourceOp = "BrightnessContrast1",
+					Source = "Gain",
+					Default = 1,
+				},
+				AnimCurves3_Source = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Source",
+				},
+				AnimCurves3_Input = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Input",
+					Default = 0,
+				},
+				AnimCurves3_Curve = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Curve",
+				},
+				AnimCurves3_EaseIn = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "EaseIn",
+					Width = 0.5,
+				},
+				AnimCurves3_EaseOut = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "EaseOut",
+					Width = 0.5,
+				},
+				AnimCurves3_Lookup = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Lookup",
+					ControlGroup = 2,
+				},
+				AnimCurves3_Mirror = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Mirror",
+					Width = 0.5,
+					Default = 0,
+				},
+				AnimCurves3_Invert = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Invert",
+					Width = 0.5,
+					Default = 0,
+				},
+				AnimCurves3_Scale = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Scale",
+					Default = -1,
+				},
+				AnimCurves3_Offset = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "Offset",
+					Default = 1,
+				},
+				Separator2 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				AnimCurves3_TimeScale = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "TimeScale",
+					Default = 1,
+				},
+				AnimCurves3_TimeOffset = InstanceInput {
+					SourceOp = "AnimCurves3",
+					Source = "TimeOffset",
+					Default = 0,
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "BrightnessContrast1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				z2 = MacroOperator {
+					CtrlWShown = false,
+					CustomData = {
+						Path = {
+							Map = {
+								["Setting:"] = "Macros:\\own macros\\"
+							}
+						},
+						SxSFilename = "C:\\Users\\Judgement\\AppData\\Roaming\\Blackmagic Design\\DaVinci Resolve\\Support\\Fusion\\Macros\\own macros\\z2.setting",
+					},
+					Inputs = ordered() {
+						MainInput1 = InstanceInput {
+							SourceOp = "T1_1",
+							Source = "Input",
+						},
+						T1_Center = InstanceInput {
+							SourceOp = "T1_1",
+							Source = "Center",
+							Page = "Controls",
+						},
+						T1_Pivot = InstanceInput {
+							SourceOp = "T1_1",
+							Source = "Pivot",
+						},
+						T1_Size = InstanceInput {
+							SourceOp = "T1_1",
+							Source = "Size",
+							Default = 1,
+						},
+						Separator2 = Input {
+							Type = "Separator",
+							Page = "Controls",
+						},
+						AnimCurves1_Source = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Source",
+						},
+						AnimCurves1_Input = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Input",
+							Default = 0,
+						},
+						AnimCurves1_Curve = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Curve",
+						},
+						AnimCurves1_EaseIn = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "EaseIn",
+							Width = 0.5,
+						},
+						AnimCurves1_EaseOut = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "EaseOut",
+							Width = 0.5,
+						},
+						AnimCurves1_Lookup = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Lookup",
+							ControlGroup = 1,
+						},
+						AnimCurves1_Mirror = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Mirror",
+							Width = 0.5,
+							Default = 0,
+						},
+						AnimCurves1_Invert = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Invert",
+							Width = 0.5,
+							Default = 0,
+						},
+						AnimCurves1_Scale = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Scale",
+							Default = 1,
+						},
+						AnimCurves1_Offset = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "Offset",
+							Default = 1,
+						},
+						Separator1 = Input {
+							Type = "Separator",
+							Page = "Controls",
+						},
+						AnimCurves1_TimeScale = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "TimeScale",
+							Default = 1,
+						},
+						AnimCurves1_TimeOffset = InstanceInput {
+							SourceOp = "AnimCurves1_1",
+							Source = "TimeOffset",
+							Default = 0,
+						}
+					},
+					Outputs = {
+						MainOutput1 = InstanceOutput {
+							SourceOp = "T1_1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = GroupInfo { Pos = { 188, 45.5454 } },
+					Tools = ordered() {
+						T1_1 = Transform {
+							CtrlWZoom = false,
+							CtrlWShown = false,
+							NameSet = true,
+							Inputs = {
+								Size = Input {
+									SourceOp = "AnimCurves1_1",
+									Source = "Value",
+								}
+							},
+							ViewInfo = OperatorInfo { Pos = { 0, 8.75758 } },
+						},
+						AnimCurves1_1 = LUTLookup {
+							CtrlWZoom = false,
+							Inputs = {
+								Source = Input { Value = FuID { "Duration" }, },
+								Curve = Input { Value = FuID { "Easing" }, },
+								EaseOut = Input { Value = FuID { "Sine" }, },
+								Lookup = Input {
+									SourceOp = "AnimCurvesonT1_1Lookup",
+									Source = "Value",
+								},
+								Scale = Input {
+									SourceOp = "Switch1",
+									Source = "Output",
+								},
+								Offset = Input { Value = 1, }
+							},
+						},
+						AnimCurvesonT1_1Lookup = LUTBezier {
+							KeyColorSplines = {
+								[0] = {
+									[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+									[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+								}
+							},
+							SplineColor = { Red = 255, Green = 255, Blue = 255 },
+							CtrlWZoom = false,
+						},
+						Switch1 = SwitchNumber {
+							CtrlWZoom = false,
+							Inputs = {
+								NumberOfInputs = Input { Value = 5, },
+								Source = Input { Value = 1, },
+								Name0 = Input { Value = ".75", },
+								Input0 = Input { Value = 0.075, },
+								Name1 = Input { Value = ".1", },
+								Input1 = Input { Value = 0.1, },
+								Name2 = Input { Value = ".15", },
+								Input2 = Input { Value = 0.15, },
+								Name3 = Input { Value = ".2", },
+								Input3 = Input { Value = 0.2, },
+								Name4 = Input { Value = ".25", },
+								Input4 = Input { Value = 0.25, }
+							},
+							Colors = { TileColor = { R = 0.572549019607843, G = 0.572549019607843, B = 0.572549019607843 }, }
+						}
+					},
+				},
+				BrightnessContrast1 = BrightnessContrast {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Alpha = Input { Value = 1, },
+						Gain = Input {
+							SourceOp = "AnimCurves3",
+							Source = "Value",
+						},
+						Input = Input {
+							SourceOp = "T1_1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 325.586, 46.3962 } },
+				},
+				AnimCurves3 = LUTLookup {
+					CtrlWZoom = false,
+					Inputs = {
+						Curve = Input { Value = FuID { "Easing" }, },
+						EaseIn = Input { Value = FuID { "Expo" }, },
+						Lookup = Input {
+							SourceOp = "AnimCurvesonBrightnessContrast1Lookup",
+							Source = "Value",
+						},
+						Scale = Input { Value = -1, },
+						Offset = Input { Value = 1, }
+					},
+				},
+				AnimCurvesonBrightnessContrast1Lookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+							[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+							[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+						}
+					},
+					SplineColor = { Red = 0, Green = 0, Blue = 0 },
+					CtrlWZoom = false,
+				}
+			},
+		}
+	},
+	ActiveTool = "MacroTool1"
+}

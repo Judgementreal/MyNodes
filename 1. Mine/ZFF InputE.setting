@@ -1,0 +1,267 @@
+{
+	Tools = ordered() {
+		ZFFInput = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "T1",
+					Source = "Input",
+				},
+				T1_Center = InstanceInput {
+					SourceOp = "T1",
+					Source = "Center",
+					Page = "Controls",
+				},
+				T1_Pivot = InstanceInput {
+					SourceOp = "T1",
+					Source = "Pivot",
+				},
+				T1_Size = InstanceInput {
+					SourceOp = "T1",
+					Source = "Size",
+					Default = 1,
+				},
+				Separator1 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				AnimCurves1_Source = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Source",
+				},
+				AnimCurves1_Input = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Input",
+				},
+				AnimCurves1_Curve = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Curve",
+				},
+				AnimCurves1_EaseIn = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "EaseIn",
+					Width = 0.5,
+				},
+				AnimCurves1_EaseOut = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "EaseOut",
+					Width = 0.5,
+				},
+				AnimCurves1_Lookup = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Lookup",
+					ControlGroup = 1,
+				},
+				AnimCurves1_Scale = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Scale",
+					Default = 0.1,
+				},
+				AnimCurves1_Offset = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Offset",
+					Default = 1,
+				},
+				Separator2 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				AnimCurves1_TimeScale = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "TimeScale",
+					Default = 3,
+				},
+				AnimCurves1_TimeOffset = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "TimeOffset",
+					Default = 0,
+				},
+				Separator3 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				T1_on = InstanceInput {
+					SourceOp = "T1",
+					Source = "on",
+					Page = "Controls",
+					Default = 1,
+				},
+				T2_Center = InstanceInput {
+					SourceOp = "T2",
+					Source = "Center",
+				},
+				T2_Pivot = InstanceInput {
+					SourceOp = "T2",
+					Source = "Pivot",
+				},
+				AnimCurves2_Input = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "Input",
+					Default = 0,
+				},
+				AnimCurves2_Source = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "Source",
+				},
+				AnimCurves2_Curve = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "Curve",
+				},
+				AnimCurves2_EaseIn = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "EaseIn",
+					Width = 0.5,
+				},
+				AnimCurves2_EaseOut = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "EaseOut",
+					Width = 0.5,
+				},
+				AnimCurves2_Lookup = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "Lookup",
+					ControlGroup = 2,
+				},
+				AnimCurves2_Scale = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "Scale",
+					Default = 0.1,
+				},
+				AnimCurves2_Offset = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "Offset",
+					Default = 1,
+				},
+				Separator4 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				AnimCurves2_TimeScale = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "TimeScale",
+					Default = 1,
+				},
+				AnimCurves2_TimeOffset = InstanceInput {
+					SourceOp = "AnimCurves2",
+					Source = "TimeOffset",
+					Default = 0,
+				}
+			},
+			Outputs = {
+				Output1 = InstanceOutput {
+					SourceOp = "AnimCurvesonT1Input",
+					Source = "Value",
+				},
+				MainOutput1 = InstanceOutput {
+					SourceOp = "T2",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				T1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						on = Input { Value = 1, },
+						Size = Input {
+							SourceOp = "AnimCurves1",
+							Source = "Value",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 169.243, 49.9285 } },
+					UserControls = ordered() {
+						on = {
+							LINKS_Name = "on",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "CheckboxControl",
+							INP_Integer = false,
+							INP_SplineType = "Default",
+							CBC_TriState = false,
+							LINKID_AddBeforeID = "Size",
+							ICS_ControlPage = "Controls",
+						}
+					}
+				},
+				AnimCurves1 = LUTLookup {
+					CtrlWZoom = false,
+					Inputs = {
+						Source = Input { Value = FuID { "Custom" }, },
+						Input = Input {
+							SourceOp = "AnimCurvesonT1Input",
+							Source = "Value",
+						},
+						Curve = Input { Value = FuID { "Easing" }, },
+						Lookup = Input {
+							SourceOp = "AnimCurvesonT1Lookup",
+							Source = "Value",
+						},
+						Scale = Input { Value = 0.1, },
+						Offset = Input { Value = 1, },
+						TimeScale = Input { Value = 3, }
+					},
+				},
+				AnimCurvesonT1Input = BezierSpline {
+					SplineColor = { Red = 104, Green = 195, Blue = 244 },
+					CtrlWZoom = false,
+					NameSet = true,
+					KeyFrames = {
+						[0] = { 0, RH = { 18.3, 0.73 } },
+						[90] = { 1, LH = { 51.5, 1 } }
+					}
+				},
+				AnimCurvesonT1Lookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+							[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+							[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					CtrlWZoom = false,
+				},
+				T2 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Blend = Input { Expression = "iif(T1.on == 1, 1, 0)", },
+						Size = Input {
+							SourceOp = "AnimCurves2",
+							Source = "Value",
+						},
+						Input = Input {
+							SourceOp = "T1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 276.886, 47.3573 } },
+				},
+				AnimCurves2 = LUTLookup {
+					CtrlWZoom = false,
+					Inputs = {
+						Source = Input { Value = FuID { "Duration" }, },
+						Lookup = Input {
+							SourceOp = "AnimCurvesonT2Lookup",
+							Source = "Value",
+						},
+						Scale = Input { Value = 0.1, },
+						Offset = Input { Value = 1, }
+					},
+				},
+				AnimCurvesonT2Lookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+							[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+							[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 0, Blue = 0 },
+					CtrlWZoom = false,
+				}
+			},
+		}
+	},
+	ActiveTool = "ZFFInput"
+}

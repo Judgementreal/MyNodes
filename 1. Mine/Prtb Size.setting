@@ -1,0 +1,105 @@
+{
+	Tools = ordered() {
+		PrtbSize = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "Transform1",
+					Source = "Input",
+				},
+				Transform1_Center = InstanceInput {
+					SourceOp = "Transform1",
+					Source = "Center",
+					Page = "Controls",
+				},
+				Transform1_Pivot = InstanceInput {
+					SourceOp = "Transform1",
+					Source = "Pivot",
+				},
+				Transform1_Size = InstanceInput {
+					SourceOp = "Transform1",
+					Source = "Size",
+					Default = 1,
+				},
+				Transform1_Edges = InstanceInput {
+					SourceOp = "Transform1",
+					Source = "Edges",
+					Default = 0,
+				},
+				Separator1 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				Perturb1_Value = InstanceInput {
+					SourceOp = "Perturb1",
+					Source = "Value",
+					Default = 1,
+				},
+				Perturb1_RandomSeed = InstanceInput {
+					SourceOp = "Perturb1",
+					Source = "RandomSeed",
+					Width = 1,
+					Default = 14988,
+				},
+				Perturb1_Randomize = InstanceInput {
+					SourceOp = "Perturb1",
+					Source = "Randomize",
+					Width = 0.385,
+					Default = 0,
+				},
+				Perturb1_Strength = InstanceInput {
+					SourceOp = "Perturb1",
+					Source = "Strength",
+					Default = 0.1,
+				},
+				Perturb1_Wobble = InstanceInput {
+					SourceOp = "Perturb1",
+					Source = "Wobble",
+					Default = 0.84,
+				},
+				Perturb1_Speed = InstanceInput {
+					SourceOp = "Perturb1",
+					Source = "Speed",
+					Default = 0.48,
+				},
+				Transform1_UseGPU = InstanceInput {
+					SourceOp = "Transform1",
+					Source = "UseGPU",
+					Default = 2,
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Transform1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				Transform1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						UseGPU = Input { Value = 2, },
+						Size = Input {
+							SourceOp = "Perturb1",
+							Source = "Value",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 217.333, 49.1818 } },
+				},
+				Perturb1 = PerturbNumber {
+					CtrlWZoom = false,
+					Inputs = {
+						Value = Input { Value = 1, },
+						RandomSeed = Input { Value = 14988, },
+						Strength = Input { Value = 0.1, },
+						Wobble = Input { Value = 0.84, },
+						Speed = Input { Value = 0.48, }
+					},
+				}
+			},
+		}
+	},
+	ActiveTool = "PrtbSize"
+}

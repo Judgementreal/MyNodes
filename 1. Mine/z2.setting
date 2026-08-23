@@ -1,0 +1,161 @@
+{
+	Tools = ordered() {
+		z2 = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "T1",
+					Source = "Input",
+				},
+				T1_Center = InstanceInput {
+					SourceOp = "T1",
+					Source = "Center",
+					Page = "Controls",
+				},
+				T1_Pivot = InstanceInput {
+					SourceOp = "T1",
+					Source = "Pivot",
+				},
+				T1_Size = InstanceInput {
+					SourceOp = "T1",
+					Source = "Size",
+					Default = 1,
+				},
+				Separator2 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				AnimCurves1_Source = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Source",
+				},
+				AnimCurves1_Input = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Input",
+					Default = 0,
+				},
+				AnimCurves1_Curve = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Curve",
+				},
+				AnimCurves1_EaseIn = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "EaseIn",
+					Width = 0.5,
+				},
+				AnimCurves1_EaseOut = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "EaseOut",
+					Width = 0.5,
+				},
+				AnimCurves1_Lookup = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Lookup",
+					ControlGroup = 1,
+				},
+				AnimCurves1_Mirror = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Mirror",
+					Width = 0.5,
+					Default = 0,
+				},
+				AnimCurves1_Invert = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Invert",
+					Width = 0.5,
+					Default = 0,
+				},
+				AnimCurves1_Scale = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Scale",
+					Default = 1,
+				},
+				AnimCurves1_Offset = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "Offset",
+					Default = 1,
+				},
+				Separator1 = Input {
+					Type = "Separator",
+					Page = "Controls",
+				},
+				AnimCurves1_TimeScale = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "TimeScale",
+					Default = 1,
+				},
+				AnimCurves1_TimeOffset = InstanceInput {
+					SourceOp = "AnimCurves1",
+					Source = "TimeOffset",
+					Default = 0,
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "T1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				T1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Size = Input {
+							SourceOp = "AnimCurves1",
+							Source = "Value",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 165.667, 50.1061 } },
+				},
+				AnimCurves1 = LUTLookup {
+					CtrlWZoom = false,
+					Inputs = {
+						Source = Input { Value = FuID { "Duration" }, },
+						Curve = Input { Value = FuID { "Custom" }, },
+						Lookup = Input {
+							SourceOp = "AnimCurvesonT1Lookup",
+							Source = "Value",
+						},
+						Scale = Input {
+							SourceOp = "Switch1",
+							Source = "Output",
+						},
+						Offset = Input { Value = 1, }
+					},
+				},
+				AnimCurvesonT1Lookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+							[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+							[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					CtrlWZoom = false,
+				},
+				Switch1 = SwitchNumber {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberOfInputs = Input { Value = 5, },
+						Source = Input { Value = 1, },
+						Name0 = Input { Value = ".75", },
+						Input0 = Input { Value = 0.075, },
+						Name1 = Input { Value = ".1", },
+						Input1 = Input { Value = 0.1, },
+						Name2 = Input { Value = ".15", },
+						Input2 = Input { Value = 0.15, },
+						Name3 = Input { Value = ".2", },
+						Input3 = Input { Value = 0.2, },
+						Name4 = Input { Value = ".25", },
+						Input4 = Input { Value = 0.25, }
+					},
+					Colors = { TileColor = { R = 0.572549019607843, G = 0.572549019607843, B = 0.572549019607843 }, }
+				}
+			},
+		}
+	},
+	ActiveTool = "z2"
+}

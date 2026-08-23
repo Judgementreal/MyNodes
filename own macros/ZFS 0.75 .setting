@@ -1,0 +1,540 @@
+{
+	Tools = ordered() {
+		ZFFInput1 = MacroOperator {
+			Tools = ordered() {
+				ZFFInput = MacroOperator {
+					Tools = ordered() {
+						T1 = Transform {
+							UserControls = ordered() {
+								on = {
+									LINKID_DataType = "Number",
+									LINKS_Name = "on",
+									INPID_InputControl = "CheckboxControl",
+									INP_SplineType = "Default",
+									CBC_TriState = false,
+									INP_Integer = false,
+									LINKID_AddBeforeID = "Size",
+									ICS_ControlPage = "Controls"
+								}
+							},
+							Inputs = {
+								UseGPU = Input { Value = 2 },
+								Pivot = Input { Value = { 0.5, 0.9 } },
+								Size = Input {
+									SourceOp = "AnimCurves1",
+									Source = "Value"
+								},
+								Input = Input {
+									SourceOp = "MediaIn1",
+									Source = "Output"
+								}
+							},
+							CtrlWZoom = false,
+							ViewInfo = OperatorInfo { Pos = { -54.6430053710938, 11.0431852340698 } },
+							CtrlWShown = false,
+							NameSet = true
+						},
+						AnimCurves1 = LUTLookup {
+							Inputs = {
+								Input = Input {
+									SourceOp = "AnimCurvesonT1Input",
+									Source = "Value"
+								},
+								Curve = Input { Value = FuID { "Easing" } },
+								Scale = Input {
+									SourceOp = "Switch1",
+									Source = "Output"
+								},
+								EaseOut = Input { Value = FuID { "Sine" } },
+								Lookup = Input {
+									SourceOp = "AnimCurvesonT1Lookup",
+									Source = "Value"
+								},
+								Offset = Input { Value = 1 },
+								Source = Input { Value = FuID { "Duration" } }
+							}
+						},
+						AnimCurvesonT1Input = BezierSpline {
+							KeyFrames = {
+								[0] = { 0, RH = { 18.3, 0.73 } },
+								[90] = { 1, LH = { 51.5, 1 } }
+							},
+							SplineColor = { Blue = 244, Red = 104, Green = 195 },
+							NameSet = true
+						},
+						AnimCurvesonT1Lookup = LUTBezier {
+							KeyColorSplines = {
+								[0] = {
+									[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+									{ 1, Flags = { Linear = true }, LH = { 0.666666666666667, 0.666666666666667 } }
+								}
+							},
+							SplineColor = { Blue = 255, Red = 255, Green = 255 }
+						},
+						T2 = Transform {
+							Inputs = {
+								Blend = Input {
+									Value = 0,
+									Expression = "iif(T1.on == 1, 1, 0)"
+								},
+								Pivot = Input {
+									Value = { 0.5, 0.9 },
+									Expression = "T1_Pivot"
+								},
+								Size = Input {
+									SourceOp = "AnimCurves2",
+									Source = "Value"
+								},
+								UseGPU = Input { Value = 2 },
+								Input = Input {
+									SourceOp = "T1",
+									Source = "Output"
+								}
+							},
+							CtrlWZoom = false,
+							ViewInfo = OperatorInfo { Pos = { 52.9999961853027, 8.47196578979492 } },
+							CtrlWShown = false,
+							NameSet = true
+						},
+						AnimCurves2 = LUTLookup {
+							Inputs = {
+								Scale = Input { Value = 0.1 },
+								Lookup = Input {
+									SourceOp = "AnimCurvesonT2Lookup",
+									Source = "Value"
+								},
+								Offset = Input { Value = 1 },
+								Source = Input { Value = FuID { "Duration" } }
+							},
+							CtrlWZoom = false
+						},
+						AnimCurvesonT2Lookup = LUTBezier {
+							SplineColor = { Blue = 0, Red = 255, Green = 0 },
+							KeyColorSplines = {
+								[0] = {
+									[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+									{ 1, Flags = { Linear = true }, LH = { 0.666666666666667, 0.666666666666667 } }
+								}
+							},
+							CtrlWZoom = false
+						}
+					},
+					ViewInfo = GroupInfo { Pos = { 0, 8.75757598876953 } },
+					Inputs = ordered() {
+						MainInput1 = InstanceInput {
+							SourceOp = "T1",
+							Source = "Input"
+						},
+						T1_Center = InstanceInput {
+							Page = "Controls",
+							SourceOp = "T1",
+							Source = "Center"
+						},
+						T1_Pivot = InstanceInput {
+							SourceOp = "T1",
+							Source = "Pivot"
+						},
+						T1_Size = InstanceInput {
+							Default = 1,
+							SourceOp = "T1",
+							Source = "Size"
+						},
+						Nest1 = Input {
+							Page = "Controls",
+							Value = 1,
+							Type = "BeginNest",
+							Name = "Blur"
+						},
+						T1_MotionBlur = InstanceInput {
+							Default = 0,
+							SourceOp = "T1",
+							Source = "MotionBlur"
+						},
+						T1_Quality = InstanceInput {
+							Default = 2,
+							SourceOp = "T1",
+							Source = "Quality"
+						},
+						T1_ShutterAngle = InstanceInput {
+							Default = 180,
+							SourceOp = "T1",
+							Source = "ShutterAngle"
+						},
+						T1_CenterBias = InstanceInput {
+							Default = 0,
+							SourceOp = "T1",
+							Source = "CenterBias"
+						},
+						T1_SampleSpread = InstanceInput {
+							EndNest = 1,
+							SourceOp = "T1",
+							Default = 1,
+							Source = "SampleSpread"
+						},
+						AnimCurves1_Source = InstanceInput {
+							SourceOp = "AnimCurves1",
+							Source = "Source"
+						},
+						AnimCurves1_Input = InstanceInput {
+							SourceOp = "AnimCurves1",
+							Source = "Input"
+						},
+						AnimCurves1_Curve = InstanceInput {
+							SourceOp = "AnimCurves1",
+							Source = "Curve"
+						},
+						AnimCurves1_EaseIn = InstanceInput {
+							Width = 0.5,
+							SourceOp = "AnimCurves1",
+							Source = "EaseIn"
+						},
+						AnimCurves1_EaseOut = InstanceInput {
+							Width = 0.5,
+							SourceOp = "AnimCurves1",
+							Source = "EaseOut"
+						},
+						AnimCurves1_Lookup = InstanceInput {
+							ControlGroup = 1,
+							SourceOp = "AnimCurves1",
+							Source = "Lookup"
+						},
+						AnimCurves1_Scale = InstanceInput {
+							Default = 0.1,
+							SourceOp = "AnimCurves1",
+							Source = "Scale"
+						},
+						AnimCurves1_Offset = InstanceInput {
+							Default = 1,
+							SourceOp = "AnimCurves1",
+							Source = "Offset"
+						},
+						Separator2 = Input {
+							Type = "Separator",
+							Page = "Controls"
+						},
+						AnimCurves1_TimeScale = InstanceInput {
+							Default = 3,
+							SourceOp = "AnimCurves1",
+							Source = "TimeScale"
+						},
+						AnimCurves1_TimeOffset = InstanceInput {
+							Default = 0,
+							SourceOp = "AnimCurves1",
+							Source = "TimeOffset"
+						},
+						Separator3 = Input {
+							Type = "Separator",
+							Page = "Controls"
+						},
+						T1_on = InstanceInput {
+							Page = "Controls",
+							Default = 0,
+							SourceOp = "T1",
+							Source = "on"
+						},
+						T2_Center = InstanceInput {
+							SourceOp = "T2",
+							Source = "Center"
+						},
+						T2_Pivot = InstanceInput {
+							Expression = "T1_Pivot",
+							SourceOp = "T2",
+							Source = "Pivot"
+						},
+						AnimCurves2_Input = InstanceInput {
+							Default = 0,
+							SourceOp = "AnimCurves2",
+							Source = "Input"
+						},
+						AnimCurves2_Source = InstanceInput {
+							SourceOp = "AnimCurves2",
+							Source = "Source"
+						},
+						AnimCurves2_Curve = InstanceInput {
+							SourceOp = "AnimCurves2",
+							Source = "Curve"
+						},
+						AnimCurves2_EaseIn = InstanceInput {
+							Width = 0.5,
+							SourceOp = "AnimCurves2",
+							Source = "EaseIn"
+						},
+						AnimCurves2_EaseOut = InstanceInput {
+							Width = 0.5,
+							SourceOp = "AnimCurves2",
+							Source = "EaseOut"
+						},
+						AnimCurves2_Lookup = InstanceInput {
+							ControlGroup = 2,
+							SourceOp = "AnimCurves2",
+							Source = "Lookup"
+						},
+						AnimCurves2_Scale = InstanceInput {
+							Default = 0.1,
+							SourceOp = "AnimCurves2",
+							Source = "Scale"
+						},
+						AnimCurves2_Offset = InstanceInput {
+							Default = 1,
+							SourceOp = "AnimCurves2",
+							Source = "Offset"
+						},
+						Separator4 = Input {
+							Type = "Separator",
+							Page = "Controls"
+						},
+						AnimCurves2_TimeScale = InstanceInput {
+							Default = 1,
+							SourceOp = "AnimCurves2",
+							Source = "TimeScale"
+						},
+						AnimCurves2_TimeOffset = InstanceInput {
+							Default = 0,
+							SourceOp = "AnimCurves2",
+							Source = "TimeOffset"
+						},
+						Separator1 = Input {
+							Type = "Separator",
+							Page = "Controls"
+						}
+					},
+					CtrlWZoom = false,
+					CustomData = {
+						SxSFilename = "C:\\Users\\Judgement\\AppData\\Roaming\\Blackmagic Design\\DaVinci Resolve\\Support\\Fusion\\Macros\\ZFF InputE.setting",
+						Path = {
+							Map = {
+								["Setting:"] = "Macros:\\"
+							}
+						}
+					},
+					CtrlWShown = false,
+					Outputs = {
+						MainOutput1 = InstanceOutput {
+							SourceOp = "T2",
+							Source = "Output"
+						},
+						Output1 = InstanceOutput {
+							SourceOp = "AnimCurvesonT1Input",
+							Source = "Value"
+						}
+					}
+				},
+				Switch1 = SwitchNumber {
+					Colors = { TileColor = { B = 0.572549019607843, R = 0.572549019607843, G = 0.572549019607843 } },
+					Inputs = {
+						Input3 = Input { Value = 0.25 },
+						NumberOfInputs = Input { Value = 4 },
+						Name0 = Input { Value = ".075" },
+						Input0 = Input { Value = 0.075 },
+						Name1 = Input { Value = ".1" },
+						Input1 = Input { Value = 0.1 },
+						Name2 = Input { Value = ".15" },
+						Input2 = Input { Value = 0.15 },
+						Name3 = Input { Value = ".25" }
+					}
+				}
+			},
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "MainInput1"
+				},
+				ZFFInput_T1_Center = InstanceInput {
+					Page = "Controls",
+					SourceOp = "ZFFInput",
+					Source = "T1_Center"
+				},
+				ZFFInput_T1_Pivot = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "T1_Pivot"
+				},
+				ZFFInput_T1_Size = InstanceInput {
+					Default = 1,
+					SourceOp = "ZFFInput",
+					Source = "T1_Size"
+				},
+				ZFFInput_T1_MotionBlur = InstanceInput {
+					Default = 0,
+					SourceOp = "ZFFInput",
+					Source = "T1_MotionBlur"
+				},
+				ZFFInput_T1_Quality = InstanceInput {
+					Default = 2,
+					SourceOp = "ZFFInput",
+					Source = "T1_Quality"
+				},
+				ZFFInput_T1_ShutterAngle = InstanceInput {
+					Default = 180,
+					SourceOp = "ZFFInput",
+					Source = "T1_ShutterAngle"
+				},
+				ZFFInput_T1_CenterBias = InstanceInput {
+					Default = 0,
+					SourceOp = "ZFFInput",
+					Source = "T1_CenterBias"
+				},
+				ZFFInput_T1_SampleSpread = InstanceInput {
+					EndNest = 1,
+					SourceOp = "ZFFInput",
+					Default = 1,
+					Source = "T1_SampleSpread"
+				},
+				ZFFInput_AnimCurves1_Source = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_Source"
+				},
+				ZFFInput_AnimCurves1_Input = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_Input"
+				},
+				ZFFInput_AnimCurves1_Curve = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_Curve"
+				},
+				ZFFInput_AnimCurves1_EaseIn = InstanceInput {
+					Width = 0.5,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_EaseIn"
+				},
+				ZFFInput_AnimCurves1_EaseOut = InstanceInput {
+					Width = 0.5,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_EaseOut"
+				},
+				ZFFInput_AnimCurves1_Lookup = InstanceInput {
+					ControlGroup = 1,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_Lookup"
+				},
+				ZFFInput_AnimCurves1_Scale = InstanceInput {
+					Default = 0.1,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_Scale"
+				},
+				Switch1_Source = InstanceInput {
+					Default = 1,
+					SourceOp = "Switch1",
+					Source = "Source"
+				},
+				ZFFInput_AnimCurves1_Offset = InstanceInput {
+					Default = 1,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_Offset"
+				},
+				ZFFInput_Separator2 = InstanceInput {
+					Page = "Controls",
+					SourceOp = "ZFFInput",
+					Type = "Separator",
+					Source = "Separator2"
+				},
+				ZFFInput_AnimCurves1_TimeScale = InstanceInput {
+					Default = 3,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_TimeScale"
+				},
+				ZFFInput_AnimCurves1_TimeOffset = InstanceInput {
+					Default = 0,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves1_TimeOffset"
+				},
+				ZFFInput_Separator3 = InstanceInput {
+					Page = "Controls",
+					SourceOp = "ZFFInput",
+					Type = "Separator",
+					Source = "Separator3"
+				},
+				ZFFInput_T1_on = InstanceInput {
+					Page = "Controls",
+					Default = 1,
+					SourceOp = "ZFFInput",
+					Source = "T1_on"
+				},
+				ZFFInput_T2_Center = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "T2_Center"
+				},
+				ZFFInput_T2_Pivot = InstanceInput {
+					Expression = "T1_Pivot",
+					SourceOp = "ZFFInput",
+					Source = "T2_Pivot"
+				},
+				ZFFInput_AnimCurves2_Input = InstanceInput {
+					Default = 0,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_Input"
+				},
+				ZFFInput_AnimCurves2_Source = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_Source"
+				},
+				ZFFInput_AnimCurves2_Curve = InstanceInput {
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_Curve"
+				},
+				ZFFInput_AnimCurves2_EaseIn = InstanceInput {
+					Width = 0.5,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_EaseIn"
+				},
+				ZFFInput_AnimCurves2_EaseOut = InstanceInput {
+					Width = 0.5,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_EaseOut"
+				},
+				ZFFInput_AnimCurves2_Lookup = InstanceInput {
+					ControlGroup = 2,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_Lookup"
+				},
+				ZFFInput_AnimCurves2_Scale = InstanceInput {
+					Default = 0.1,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_Scale"
+				},
+				ZFFInput_AnimCurves2_Offset = InstanceInput {
+					Default = 1,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_Offset"
+				},
+				ZFFInput_Separator4 = InstanceInput {
+					Page = "Controls",
+					SourceOp = "ZFFInput",
+					Type = "Separator",
+					Source = "Separator4"
+				},
+				ZFFInput_AnimCurves2_TimeScale = InstanceInput {
+					Default = 1,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_TimeScale"
+				},
+				ZFFInput_AnimCurves2_TimeOffset = InstanceInput {
+					Default = 0,
+					SourceOp = "ZFFInput",
+					Source = "AnimCurves2_TimeOffset"
+				},
+				ZFFInput_Separator1 = InstanceInput {
+					Page = "Controls",
+					SourceOp = "ZFFInput",
+					Type = "Separator",
+					Source = "Separator1"
+				}
+			},
+			CtrlWZoom = false,
+			CustomData = {
+				SxSFilename = "C:\\Users\\Judgement\\AppData\\Roaming\\Blackmagic Design\\DaVinci Resolve\\Support\\Fusion\\Macros\\ZFF InputE.setting",
+				Path = {
+					Map = {
+						["Setting:"] = "Macros:\\"
+					}
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 270.333312988281, 53.1363639831543 } },
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "ZFFInput",
+					Source = "MainOutput1"
+				}
+			}
+		}
+	}
+}
